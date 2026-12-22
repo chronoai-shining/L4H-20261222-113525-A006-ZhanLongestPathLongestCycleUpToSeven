@@ -1,0 +1,37 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At two the triangle has three vertices on both a longest path and a longest cycle.",
+      "clause": "range",
+      "conclusion": "The two objects have at least k distinct vertices in common.",
+      "definitions": "Paths have distinct vertices and cycle supports are counted without duplicating the base point.",
+      "dependencies": "Walk supports are converted to sets before taking their intersection.",
+      "hypotheses": "The inequalities include two and seven and exclude every larger connectivity parameter.",
+      "nonvacuity": "Complete graphs on k plus one vertices supply both extremal objects.",
+      "quantifiers": "All finite simple graphs and every integer k at least two are included.",
+      "scope_and_credit": "Theorem 1 on page two uses the exchange argument for at most six common sites under contradiction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At two the triangle has three vertices on both a longest path and a longest cycle.",
+      "clause": "source-claim",
+      "conclusion": "The two objects have at least k distinct vertices in common.",
+      "definitions": "Paths have distinct vertices and cycle supports are counted without duplicating the base point.",
+      "dependencies": "Walk supports are converted to sets before taking their intersection.",
+      "hypotheses": "The inequalities include two and seven and exclude every larger connectivity parameter.",
+      "nonvacuity": "Complete graphs on k plus one vertices supply both extremal objects.",
+      "quantifiers": "All finite simple graphs and every integer k at least two are included.",
+      "scope_and_credit": "Theorem 1 on page two uses the exchange argument for at most six common sites under contradiction.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9d6474a1a26e40da61ecc5086ae2033019192bf71b947fce5abeb91b60a940bc",
+  "repository": "lean4human/L4H-20261222-113525-A006-ZhanLongestPathLongestCycleUpToSeven",
+  "reviewer_operation": "site-review-ZPMtPnE0p-IGkre4CUn323YoqWg8o8b11LlFxWrzgfM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "All finite simple graphs and every integer k at least two are included. Paths have distinct vertices and cycle supports are counted without duplicating the base point. The inequalities include two and seven and exclude every larger connectivity parameter. The two objects have at least k distinct vertices in common.",
+  "source_digest": "d88e2e320b87cf57f6ad411823045fb75cb33039c22b8f62d65862e69e3ab0d4",
+  "target_id": "proposition"
+}

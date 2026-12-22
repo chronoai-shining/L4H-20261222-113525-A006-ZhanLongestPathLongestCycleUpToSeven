@@ -1,0 +1,81 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $k$ be an integer with $2 \\le k \\le 7$.",
+      "id": "range",
+      "lean_fragment": "∀ (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V) (k : ℕ),\n    2 ≤ k → k ≤ 7 → ZhanLongest.IsKConnected G k →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "If $P$ is a detour and $C$ a cummerbund in a $k$-connected graph, then $|V(P) \\cap V(C)| \\ge k$.",
+      "id": "source-claim",
+      "lean_fragment": "∀ (a b v : V) (P : G.Walk a b) (C : G.Walk v v),\n      ZhanLongest.IsDetour P → ZhanLongest.IsCummerbund C →\n      k ≤ (P.support.toFinset ∩ C.support.toFinset).card",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-2a36c3286796188edf819a99ec13552a6e20a2f8",
+  "reading": {
+    "en": {
+      "contribution": "The Lean statement records the theorem for connectivity two through seven with the same local definitions as the conjecture.",
+      "credit": "Stated and proved by Xingzhi Zhan in arXiv preprint 2612.14683, version 1.",
+      "motivation": "Does the conjectured overlap between a longest path and a longest cycle hold for small connectivity?",
+      "statement": "For every integer $k$ with $2\\le k\\le 7$, every longest path and every longest cycle in a finite simple $k$-connected graph have at least $k$ common vertices.",
+      "title": "A longest path and a longest cycle share at least k vertices when the connectivity k is at most seven"
+    },
+    "zh": {
+      "contribution": "Lean 命题对连通度二至七陈述该定理，所用局部定义与猜想相同。",
+      "credit": "由詹兴致在 arXiv 预印本 2612.14683 第一版中陈述并证明。",
+      "motivation": "对较小的连通度，最长路与最长圈的公共顶点下界是否成立？",
+      "statement": "对每个满足 $2\\le k\\le 7$ 的整数 $k$，有限简单 $k$ 连通图中的每条最长路与每条最长圈至少有 $k$ 个公共顶点。",
+      "title": "连通参数从二到七时最长路与最长圈的公共顶点下界"
+    }
+  },
+  "repository": "lean4human/L4H-20261222-113525-A006-ZhanLongestPathLongestCycleUpToSeven",
+  "review_scope": {
+    "boundary_cases": "Both ends of the range are included. At connectivity seven the bound asks for seven common vertices. Connectivity eight and nine are only announced in the edition and are excluded.",
+    "correspondence": {
+      "conclusion": "For every integer $k$ with $2\\le k\\le 7$, every longest path and every longest cycle in a finite simple $k$-connected graph have at least $k$ common vertices.",
+      "correspondence": "The source writes $V(P)$ and $V(C)$ for vertex sets; Lean takes the support finsets of the two walks. A detour is a longest path and a cummerbund is a longest cycle.",
+      "definitions": "ZhanLongest.IsKConnected requires more than k vertices and connectivity of the subgraph induced on the complement of every vertex set of size below k. ZhanLongest.IsDetour is a path walk whose length bounds the length of every path walk of the graph, and ZhanLongest.IsCummerbund is a cycle walk whose length bounds the length of every cycle walk. Common vertices are the intersection of the two support finsets.",
+      "hypotheses": "The graph is any finite simple graph on a type with decidable equality, and the connectivity parameter lies between two and seven inclusive.",
+      "reviewer": "site-review-ZPMtPnE0p-IGkre4CUn323YoqWg8o8b11LlFxWrzgfM",
+      "scope": "The full statement of Theorem 1. The steps of its proof in Section 2 are covered by this point.",
+      "source_statement": "Theorem 1. Let $k$ be an integer with $2 \\le k \\le 7$. If $P$ is a detour and $C$ a cummerbund in a $k$-connected graph, then $|V(P) \\cap V(C)| \\ge k$."
+    },
+    "dependencies": "Uses Mathlib simple graphs, walks, paths, cycles, induced subgraphs and connectivity. Vertex connectivity is defined locally.",
+    "domains": "Graphs are finite and simple. A graph is $k$-connected when it has more than $k$ vertices and deleting any set of fewer than $k$ vertices leaves a connected graph. A detour is a path whose length is maximum among all paths of the graph, and a cummerbund is a cycle whose length is maximum among all cycles of the graph. Common vertices are counted once each.",
+    "nonvacuity": "The complete graph on eight vertices is seven-connected and has a Hamiltonian path and a Hamiltonian cycle, so every case of the range has instances.",
+    "preparer": "site-publication-2a36c3286796188edf819a99ec13552a6e20a2f8",
+    "reviewer": "site-review-ZPMtPnE0p-IGkre4CUn323YoqWg8o8b11LlFxWrzgfM",
+    "source_sha256": "d88e2e320b87cf57f6ad411823045fb75cb33039c22b8f62d65862e69e3ab0d4",
+    "target_digest": "bbbd1716f7cda5970260b6a79f3c5e86cf17b5fbefafd85ec0ed59f78ef73219"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Xingzhi Zhan"
+    ],
+    "locator": "Section 1, Theorem 1, page 2",
+    "path": "README.md",
+    "prior_credit": "Xingzhi Zhan stated and proved the theorem in arXiv preprint 2612.14683, version 1, by a weight argument on the common vertices together with exchanges of path segments between the longest path and the longest cycle.",
+    "revision": "2a36c3286796188edf819a99ec13552a6e20a2f8",
+    "sha256": "d88e2e320b87cf57f6ad411823045fb75cb33039c22b8f62d65862e69e3ab0d4"
+  },
+  "source_digest": "d88e2e320b87cf57f6ad411823045fb75cb33039c22b8f62d65862e69e3ab0d4",
+  "sources": {
+    "README.md": {
+      "sha256": "d88e2e320b87cf57f6ad411823045fb75cb33039c22b8f62d65862e69e3ab0d4"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Combinatorics.SimpleGraph.Paths\nimport Mathlib.Combinatorics.SimpleGraph.Maps\nimport Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected\n\n/-- A finite simple graph is `k`-connected when it has more than `k` vertices and stays\nconnected after deleting any set of fewer than `k` vertices. -/\ndef ZhanLongest.IsKConnected {V : Type} [Fintype V] (G : SimpleGraph V) (k : ℕ) : Prop :=\n  k < Fintype.card V ∧ ∀ S : Finset V, S.card < k → (G.induce ((↑S : Set V)ᶜ)).Connected\n\n/-- A detour is a path whose length is maximum among all paths of the graph. -/\ndef ZhanLongest.IsDetour {V : Type} {G : SimpleGraph V} {a b : V} (P : G.Walk a b) : Prop :=\n  P.IsPath ∧ ∀ (c d : V) (Q : G.Walk c d), Q.IsPath → Q.length ≤ P.length\n\n/-- A cummerbund is a cycle whose length is maximum among all cycles of the graph. -/\ndef ZhanLongest.IsCummerbund {V : Type} {G : SimpleGraph V} {v : V} (C : G.Walk v v) : Prop :=\n  C.IsCycle ∧ ∀ (u : V) (D : G.Walk u u), D.IsCycle → D.length ≤ C.length\n\ndef wishpool_target_prop : Prop :=\n  ∀ (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V) (k : ℕ),\n    2 ≤ k → k ≤ 7 → ZhanLongest.IsKConnected G k →\n    ∀ (a b v : V) (P : G.Walk a b) (C : G.Walk v v),\n      ZhanLongest.IsDetour P → ZhanLongest.IsCummerbund C →\n      k ≤ (P.support.toFinset ∩ C.support.toFinset).card\n",
+    "state": "preparing",
+    "target_digest": "bbbd1716f7cda5970260b6a79f3c5e86cf17b5fbefafd85ec0ed59f78ef73219"
+  },
+  "target_id": "proposition"
+}
